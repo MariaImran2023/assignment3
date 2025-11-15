@@ -18,3 +18,6 @@ city      <- fread("C:\\Users\\Hp\\Downloads\\ass3\\city.csv")
 install.packages("bit64")
 library(bit64)
 
+#q1
+films_pg_long <- film[rating == "PG" & rental_duration > 5]
+head(films_pg_long)
