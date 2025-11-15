@@ -21,3 +21,7 @@ library(bit64)
 #q1
 films_pg_long <- film[rating == "PG" & rental_duration > 5]
 head(films_pg_long)
+
+#q2
+avg_rental_by_rating <- film[, .(avg_rental_rate = mean(rental_rate, na.rm = TRUE)), by = rating][order(rating)]
+avg_rental_by_rating
