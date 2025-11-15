@@ -48,3 +48,12 @@ rented_inventory_film <- merge(inventory, rented_inventory, by = "inventory_id",
 rented_films_ids <- unique(rented_inventory_film$film_id)
 films_not_rented <- film[!film_id %in% rented_films_ids]
 films_not_rented
+
+#q7
+library(ggplot2)
+films_by_rating <- film[, .N, by = rating][order(rating)]
+ggplot(films_by_rating, aes(x = rating, y = N)) +
+  geom_bar(stat="identity") +
+  labs(title = "Number of Films by Rating", x = "Rating", y = "Number of Films")
+
+ggsave("fig_films_by_rating.png", width = 6, height = 4)
