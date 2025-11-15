@@ -1,0 +1,20 @@
+install.packages(c("data.table","DBI","RMySQL","ggplot2"))
+
+install.packages("data.table")
+library(data.table)
+
+
+film      <- fread("C:\\Users\\Hp\\Downloads\\ass3\\film.csv")
+language  <- fread("C:\\Users\\Hp\\Downloads\\ass3\\language.csv")
+inventory <- fread("C:\\Users\\Hp\\Downloads\\ass3\\inventory.csv")
+rental    <- fread("C:\\Users\\Hp\\Downloads\\ass3\\rental.csv")
+customer  <- fread("C:\\Users\\Hp\\Downloads\\ass3\\customer.csv")
+store     <- fread("C:\\Users\\Hp\\Downloads\\ass3\\store.csv")
+payment   <- fread("C:\\Users\\Hp\\Downloads\\ass3\\payment.csv")
+staff     <- fread("C:\\Users\\Hp\\Downloads\\ass3\\staff.csv")
+address   <- fread("C:\\Users\\Hp\\Downloads\\ass3\\address.csv")
+city      <- fread("C:\\Users\\Hp\\Downloads\\ass3\\city.csv")
+
+install.packages("bit64")
+library(bit64)
+
