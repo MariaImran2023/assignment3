@@ -25,3 +25,9 @@ head(films_pg_long)
 #q2
 avg_rental_by_rating <- film[, .(avg_rental_rate = mean(rental_rate, na.rm = TRUE)), by = rating][order(rating)]
 avg_rental_by_rating
+
+#q3
+film_lang <- merge(film, language, by = "language_id", all.x = TRUE)
+films_per_language <- film_lang[, .(film_count = .N), by = name][order(-film_count)]
+setnames(films_per_language, "name", "language")
+films_per_language
