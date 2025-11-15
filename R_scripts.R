@@ -35,3 +35,9 @@ films_per_language
 #q4
 customers_store <- customer[, .(customer_id, customer_name = paste(first_name, last_name), store_id)]
 head(customers_store)
+
+#q5
+payments_staff <- merge(payment, staff, by = "staff_id", all.x = TRUE)
+payments_staff[, staff_name := paste(first_name, last_name)]
+payments_display <- payments_staff[, .(amount, payment_date, staff_name)]
+head(payments_display[order(-as.POSIXct(payment_date))], 20)
