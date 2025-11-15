@@ -41,3 +41,10 @@ payments_staff <- merge(payment, staff, by = "staff_id", all.x = TRUE)
 payments_staff[, staff_name := paste(first_name, last_name)]
 payments_display <- payments_staff[, .(amount, payment_date, staff_name)]
 head(payments_display[order(-as.POSIXct(payment_date))], 20)
+
+#q6
+rented_inventory <- unique(rental[, .(inventory_id)])
+rented_inventory_film <- merge(inventory, rented_inventory, by = "inventory_id", all.x = FALSE)
+rented_films_ids <- unique(rented_inventory_film$film_id)
+films_not_rented <- film[!film_id %in% rented_films_ids]
+films_not_rented
