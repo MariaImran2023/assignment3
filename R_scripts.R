@@ -36,6 +36,17 @@ films_per_language
 customers_store <- customer[, .(customer_id, customer_name = paste(first_name, last_name), store_id)]
 head(customers_store)
 
+#added address
+store_addr <- merge(store, address, by = "address_id", all.x = TRUE)
+store_addr_city <- merge(store_addr, city, by = "city_id", all.x = TRUE)
+store_addr_city[, store_full_address := paste(address, city, sep = ", ")]
+
+customers_store_full <- merge(customer,
+                              store_addr_city[, .(store_id, store_full_address)],
+                              by = "store_id",
+                              all.x = TRUE)
+customers_store_full[, .(customer_id, customer_name = paste(first_name, last_name), store_id, store_full_address)]
+
 #q5
 payments_staff <- merge(payment, staff, by = "staff_id", all.x = TRUE)
 payments_staff[, staff_name := paste(first_name, last_name)]
