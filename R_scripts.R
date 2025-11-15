@@ -31,3 +31,7 @@ film_lang <- merge(film, language, by = "language_id", all.x = TRUE)
 films_per_language <- film_lang[, .(film_count = .N), by = name][order(-film_count)]
 setnames(films_per_language, "name", "language")
 films_per_language
+
+#q4
+customers_store <- customer[, .(customer_id, customer_name = paste(first_name, last_name), store_id)]
+head(customers_store)
